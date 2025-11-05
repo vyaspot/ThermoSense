@@ -1,0 +1,132 @@
+﻿<Window x:Class="ThermoSense.Views.Login.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ThermoSense.Views.Login"
+        xmlns:icon="clr-namespace:ThermoSense.Helpers"
+        xmlns:custom="clr-namespace:ThermoSense.CustomControls" 
+        xmlns:login="clr-namespace:ThermoSense.ViewModels.Login" 
+        d:DataContext="{d:DesignInstance Type=login:LoginViewModel}"
+        mc:Ignorable="d"
+        WindowStyle="None"
+        Icon="/Assets/thermo-sense.ico"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen"
+        Height="450" 
+        Width="350"
+        Background="Transparent"
+        AllowsTransparency="True"
+        MouseDown="Window_MouseDown">
+
+    <Border CornerRadius="12"
+            BorderThickness="2"
+            Opacity="0.95"
+            Background="{StaticResource ThemeBackgroundBrush}"
+            BorderBrush="{StaticResource ThemeBorderBrush}">
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="auto" />
+            </Grid.RowDefinitions>
+
+            <!-- window controls -->
+            <Grid Grid.Row="0" HorizontalAlignment="Left" Margin="8,4,0,0">
+                <Button x:Name="MinimizeButton"
+                                Content="&#x2013;"
+                                FontSize="28"
+                                Style="{StaticResource LoginWinButton}"
+                                Click="MinimizeButton_Click" />
+            </Grid>
+
+            <Grid Grid.Row="0" HorizontalAlignment="Right" Margin="0,4,8,0">
+                <Button x:Name="CloseButton"
+                                Content="&#x00D7;"
+                                FontSize="28"
+                                Style="{StaticResource LoginWinButton}"
+                                Grid.Column="2"
+                                Click="CloseButton_Click" />
+            </Grid>
+
+            <!-- Logo icon and form controls -->
+            <Grid Grid.Row="1">
+                <StackPanel HorizontalAlignment="Center">
+                    <!-- Logo Image -->
+                    <Image Margin="0,5"
+                                   Width="100"
+                                   Height="100"
+                                   Source="{x:Static icon:AppIcons.UserLogin}"
+                                   RenderOptions.BitmapScalingMode="HighQuality"
+                                   Stretch="UniformToFill" />
+
+                    <!-- Welcome banner -->
+                    <TextBlock HorizontalAlignment="Center"
+                               Text="THERMO-SENSE TRACKER"
+                               Foreground="{StaticResource PrimaryBrush}"
+                               FontWeight="Bold"
+                               FontSize="20"
+                               FontFamily="Fira Code SemiBold"
+                               FontStretch="ExtraExpanded"/>
+
+                    <TextBlock Margin="0,10" HorizontalAlignment="Center"
+                               Text="Login"
+                               Foreground="{StaticResource AppThemeBrush}"
+                               FontWeight="Bold"
+                               FontSize="25"
+                               FontFamily="Fira Code SemiBold"
+                               FontStretch="ExtraExpanded"/>
+
+                    <!-- Login textbox -->
+                    <StackPanel Width="300">
+                        <custom:FormTextbox x:Name="usernameTextbox" 
+                                            Placeholder="Enter username..."
+                                            Height="40"
+                                            Margin="0,15"
+                                            PlaceholderForeground="{StaticResource AppThemeBrush}"
+                                            IconSource="{x:Static icon:AppIcons.User_16}"
+                                            Text="{Binding Email, UpdateSourceTrigger=PropertyChanged,ValidatesOnDataErrors=True}" />
+
+                        <custom:ErrorTextBlock TargetControl="{Binding ElementName=usernameTextbox}" />
+                    </StackPanel>
+
+                    <StackPanel>
+                        <custom:FormPasswordBox x:Name="passwordTextbox" 
+                                                Placeholder="Enter password..."
+                                                Height="40"
+                                                Width="300"
+                                                PlaceholderForeground="{StaticResource AppThemeBrush}"
+                                                IconSource="{x:Static icon:AppIcons.Padlock_16}"
+                                                Password="{Binding Password, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
+
+                        <custom:ErrorTextBlock TargetControl="{Binding ElementName=passwordTextbox}" />
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+
+            <!-- Login_Cancel button -->
+            <Grid Grid.Row="2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Button x:Name="LoginButton"
+                                Content="Login"
+                                Style="{StaticResource PrimaryButton}"
+                                Grid.Column="0"
+                                Margin="0,0,0,20"
+                                Command="{Binding LoginCommand}" />
+
+                <Button x:Name="CancelButton"
+                                Content="Cancel"
+                                Style="{StaticResource DangerButton}"
+                                Grid.Column="1"
+                                Margin="0,0,0,20"
+                                Command="{Binding CancelCommand}"/>
+            </Grid>
+
+        </Grid>
+    </Border>
+</Window>

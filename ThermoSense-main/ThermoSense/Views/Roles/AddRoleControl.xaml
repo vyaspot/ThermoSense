@@ -1,0 +1,85 @@
+﻿<UserControl x:Class="ThermoSense.Views.Roles.AddRoleControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:ThermoSense.Views.Roles"
+             xmlns:custom="clr-namespace:ThermoSense.CustomControls" 
+             xmlns:viewmodels="clr-namespace:ThermoSense.Models" 
+             xmlns:roles="clr-namespace:ThermoSense.ViewModels.Roles" 
+             mc:Ignorable="d" 
+             d:DesignHeight="500" 
+             d:DesignWidth="300">
+
+
+        <Border CornerRadius="25" BorderThickness="2" Margin="5"
+             Background="{StaticResource ThemeBackgroundBrush}"
+             BorderBrush="{StaticResource ThemeBorderBrush}">
+
+            <Grid Margin="0">
+                <TextBlock Text="Role Details"
+                           FontSize="18"
+                           Margin="0,20"
+                           FontStyle="Italic"
+                           FontWeight="Bold"
+                           Foreground="{StaticResource AppThemeBrush}"
+                           HorizontalAlignment="Center" />
+
+                <StackPanel Margin="0,60"
+                            Orientation="Vertical"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Top">
+
+                    <!-- Role Form -->
+                    <StackPanel Margin="0,10">
+                        <custom:FormTextbox x:Name="NameTextBox" 
+                            Placeholder="Enter Name..."
+                            Height="35"
+                            Width="250"
+                            Margin="0,5"
+                            PlaceholderForeground="{StaticResource AppThemeBrush}"
+                            Text="{Binding Name, Mode=TwoWay, UpdateSourceTrigger=LostFocus,ValidatesOnDataErrors=True}" />
+
+                        <custom:ErrorTextBlock TargetControl="{Binding ElementName=NameTextBox}" />
+                    </StackPanel>
+
+                    <StackPanel Margin="0,10">
+                        <custom:FormTextbox x:Name="DescriptionTextBox" 
+                            Placeholder="Enter Role Description..."
+                            Height="35"
+                            Width="250"
+                            Margin="0,5"
+                            PlaceholderForeground="{StaticResource AppThemeBrush}"
+                            Text="{Binding Description, Mode=TwoWay, UpdateSourceTrigger=LostFocus,ValidatesOnDataErrors=True}" />
+
+                        <custom:ErrorTextBlock TargetControl="{Binding ElementName=DescriptionTextBox}" />
+                    </StackPanel>
+
+
+                    <!-- form button -->
+                    <Grid Margin="0,15">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <Button x:Name="SaveButton"
+                            Content="Save"
+                            Style="{StaticResource PrimaryButton}"
+                            Grid.Column="0"
+                            HorizontalAlignment="Left"
+                            Command="{Binding SaveCommand}" />
+
+                        <Button x:Name="CancelButton"
+                            Content="Cancel"
+                            Style="{StaticResource DangerButton}"
+                            Grid.Column="1"
+                            HorizontalAlignment="Right"
+                            Command="{Binding CancelCommand}" />
+                    </Grid>
+
+                </StackPanel>
+
+            </Grid>
+        </Border>
+</UserControl>

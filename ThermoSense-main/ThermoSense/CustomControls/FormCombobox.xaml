@@ -1,0 +1,243 @@
+﻿<UserControl x:Class="ThermoSense.CustomControls.FormCombobox"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Name="root"
+             MinHeight="30"
+             Width="250">
+
+    <!-- Remove default validation red border -->
+    <Validation.ErrorTemplate>
+        <ControlTemplate>
+            <AdornedElementPlaceholder/>
+        </ControlTemplate>
+    </Validation.ErrorTemplate>
+
+    <Border Style="{StaticResource Input_FocusBorderStyle}">
+        <Grid>
+            <!-- Optional icon -->
+            <Image Source="{Binding IconSource, ElementName=root}"
+                   Width="18"
+                   Height="18"
+                   Margin="8,0,0,0"
+                   VerticalAlignment="Center"
+                   HorizontalAlignment="Left"
+                   Visibility="{Binding IconSource, ElementName=root, Converter={StaticResource NullToVisibilityConverter}}" />
+
+            <!-- ComboBox -->
+            <ComboBox x:Name="InnerComboBox"
+                      Margin="{Binding TextMarging,ElementName=root}"
+                      VerticalContentAlignment="Center"
+                      HorizontalContentAlignment="Left"
+                      Background="Transparent"
+                      BorderThickness="0"
+                      FontSize="14"
+                      ItemsSource="{Binding ItemsSource, ElementName=root}"
+                      SelectedItem="{Binding SelectedItem, ElementName=root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                      DisplayMemberPath="{Binding DisplayMemberPath, ElementName=root}"
+                      IsSynchronizedWithCurrentItem="False">
+
+                <!-- Foreground of the selected text -->
+                <ComboBox.Style>
+                    <Style TargetType="ComboBox">
+                        <Setter Property="Foreground">
+                            <Setter.Value>
+                                <MultiBinding Converter="{StaticResource ComboForegroundConverter}">
+                                    <Binding Path="PlaceholderForeground" ElementName="root" />
+                                    <Binding Path="Foreground" ElementName="root" />
+                                    <Binding Path="SelectedItem" ElementName="root" />
+                                </MultiBinding>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </ComboBox.Style>
+
+                <ComboBox.Template>
+                    <ControlTemplate TargetType="ComboBox">
+                        <Grid x:Name="rootGrid">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Selected Item / Placeholder -->
+                            <ContentPresenter Grid.Column="0"
+                                              Margin="4,0,0,0"
+                                              VerticalAlignment="Center"
+                                              HorizontalAlignment="Left"
+                                              Content="{TemplateBinding SelectionBoxItem}"
+                                              ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                              ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}"/>
+
+                            <!-- Dropdown Arrow -->
+                            <ToggleButton Grid.Column="1"
+                                          Focusable="False"
+                                          IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+                                          ClickMode="Press"
+                                          Background="Transparent"
+                                          BorderThickness="0"
+                                          Margin="0,0,6,0">
+
+                                <ToggleButton.Style>
+                                    <Style TargetType="ToggleButton">
+                                        <Setter Property="Background" Value="Transparent"/>
+                                        <Setter Property="BorderBrush" Value="Transparent"/>
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="ToggleButton">
+                                                    <Border Background="{TemplateBinding Background}"
+                                                            BorderBrush="{TemplateBinding BorderBrush}"
+                                                            BorderThickness="{TemplateBinding BorderThickness}">
+
+                                                        <!-- The dropdown arrow -->
+                                                        <Path x:Name="ArrowPath"
+                                                                  Data="M 0 0 L 4 4 L 8 0 Z"
+                                                                  Fill="{StaticResource AppThemeBrush}"
+                                                                  Width="12"
+                                                                  Height="8"
+                                                                  Stretch="Uniform"
+                                                                  RenderTransformOrigin="0.5,0.5"
+                                                                  HorizontalAlignment="Center"
+                                                                  VerticalAlignment="Center"/>
+
+                                                    </Border>
+                                                    <ControlTemplate.Triggers>
+                                                        <!-- On hover, force background to stay transparent -->
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter Property="Background" Value="Transparent"/>
+                                                            <Setter Property="BorderBrush" Value="Transparent"/>
+                                                            <!--<Setter TargetName="ArrowPath" Property="Fill" Value="#a7bd5c"/>-->
+
+                                                            <Trigger.EnterActions>
+                                                                <BeginStoryboard>
+                                                                    <Storyboard>
+                                                                        <DoubleAnimation Storyboard.TargetName="ArrowPath"
+                                                                                         Storyboard.TargetProperty="Width"
+                                                                                         To="16"
+                                                                                         Duration="0:0:0.25"/>
+                                                                        <DoubleAnimation Storyboard.TargetName="ArrowPath"
+                                                                                         Storyboard.TargetProperty="Height"
+                                                                                         To="12"
+                                                                                         Duration="0:0:0.25"/>
+                                                                    </Storyboard>
+                                                                </BeginStoryboard>
+                                                            </Trigger.EnterActions>
+
+                                                            <Trigger.ExitActions>
+                                                                <BeginStoryboard>
+                                                                    <Storyboard>
+                                                                        <DoubleAnimation Storyboard.TargetName="ArrowPath"
+                                                                                         Storyboard.TargetProperty="Width"
+                                                                                         To="12"
+                                                                                         Duration="0:0:0.25"/>
+                                                                        <DoubleAnimation Storyboard.TargetName="ArrowPath"
+                                                                                         Storyboard.TargetProperty="Height"
+                                                                                         To="8"
+                                                                                         Duration="0:0:0.25"/>
+                                                                    </Storyboard>
+                                                                </BeginStoryboard>
+                                                            </Trigger.ExitActions>
+
+                                                        </Trigger>
+                                                        <!-- On pressed/checked, still transparent -->
+                                                        <Trigger Property="IsPressed" Value="True">
+                                                            <Setter Property="Background" Value="Transparent"/>
+                                                            <Setter Property="BorderBrush" Value="Transparent"/>
+                                                        </Trigger>
+                                                        <Trigger Property="IsChecked" Value="True">
+                                                            <Setter Property="Background" Value="Transparent"/>
+                                                            <Setter Property="BorderBrush" Value="Transparent"/>
+                                                        </Trigger>
+                                                    </ControlTemplate.Triggers>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                </ToggleButton.Style>
+                            </ToggleButton>
+
+
+                            <!-- Popup -->
+                            <Popup x:Name="PART_Popup"
+                                   Placement="Bottom"
+                                   AllowsTransparency="True"
+                                   IsOpen="{TemplateBinding IsDropDownOpen}"
+                                   StaysOpen="False"
+                                   Focusable="False"
+                                   PopupAnimation="Slide"
+                                   HorizontalOffset="{Binding TextMarging.Left, ElementName=root,Converter={StaticResource NegativeDoubleConverter}}"
+                                   VerticalOffset="2">
+                                <Border Background="#e8efb8"
+                                        BorderBrush="Gray"
+                                        BorderThickness="1"
+                                        CornerRadius="4"
+                                        Width="{Binding ActualWidth, ElementName=root}"
+                                        MaxHeight="100">
+                                    <ScrollViewer CanContentScroll="True"
+                                                  VerticalScrollBarVisibility="Auto"
+                                                  HorizontalScrollBarVisibility="Disabled"
+                                                  Width="{Binding ActualWidth, ElementName=root}"
+                                                  Margin="2">
+                                        <ItemsPresenter/>
+                                    </ScrollViewer>
+                                </Border>
+                            </Popup>
+                        </Grid>
+                    </ControlTemplate>
+                </ComboBox.Template>
+
+                <!-- Consistent foreground per item in popup -->
+                <ComboBox.ItemContainerStyle>
+                    <Style TargetType="ComboBoxItem">
+                        <Setter Property="Padding" Value="4,2"/>
+                        <Setter Property="Margin" Value="1"/>
+                        <Setter Property="Background" Value="Transparent"/>
+                        <Setter Property="BorderBrush" Value="#c2c2c2"/>
+                        <Setter Property="BorderThickness" Value="1"/>
+
+                        <Setter Property="Foreground">
+                            <Setter.Value>
+                                <MultiBinding Converter="{StaticResource ComboForegroundConverter}">
+                                    <Binding Path="PlaceholderForeground" ElementName="root" />
+                                    <Binding Path="Foreground" ElementName="root" />
+                                    <Binding Path="DataContext.SelectedItem" RelativeSource="{RelativeSource AncestorType=UserControl}" />
+                                </MultiBinding>
+                            </Setter.Value>
+                        </Setter>
+
+
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="ComboBoxItem">
+                                    <Border x:Name="Border"
+                                            Background="{TemplateBinding Background}"
+                                            BorderBrush="{TemplateBinding BorderBrush}"
+                                            BorderThickness="{TemplateBinding BorderThickness}"
+                                            CornerRadius="3"
+                                            Margin="2,0,8,0">
+
+                                        <ContentPresenter HorizontalAlignment="Left"
+                                                          VerticalAlignment="Center"
+                                                          RecognizesAccessKey="True"/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsHighlighted" Value="True">
+                                            <Setter TargetName="Border" Property="Background" Value="#f3fbd5"/>
+                                            <Setter TargetName="Border" Property="BorderBrush" Value="#a5c36f"/>
+                                        </Trigger>
+                                        <Trigger Property="IsSelected" Value="True">
+                                            <Setter TargetName="Border" Property="Background" Value="#d8f2a3"/>
+                                            <Setter TargetName="Border" Property="BorderBrush" Value="#7ea33f"/>
+                                        </Trigger>
+                                        <Trigger Property="IsEnabled" Value="False">
+                                            <Setter Property="Foreground" Value="Gray"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </ComboBox.ItemContainerStyle>
+            </ComboBox>
+        </Grid>
+    </Border>
+</UserControl>

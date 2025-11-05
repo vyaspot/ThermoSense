@@ -1,0 +1,90 @@
+﻿<Window x:Class="ThermoSense.Views.ReplaceDialog.ReplaceDialogWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:custom="clr-namespace:ThermoSense.CustomControls" 
+        xmlns:viewmodels="clr-namespace:ThermoSense.ViewModels" 
+        xmlns:icon="clr-namespace:ThermoSense.Helpers"
+        mc:Ignorable="d"
+        Height="270"
+        Width="370"
+        WindowStartupLocation="CenterOwner"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        Background="Transparent"
+        AllowsTransparency="True"
+        MouseDown="DragWindow">
+
+    <Grid>
+        <Border CornerRadius="15" BorderThickness="2">
+
+            <Border.BorderBrush>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="Tomato" Offset="0" />
+                </LinearGradientBrush>
+            </Border.BorderBrush>
+
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                    <GradientStop Color="#e5f0c4" Offset="0" />
+                </LinearGradientBrush>
+            </Border.Background>
+
+            <StackPanel>
+                <TextBlock Text="{Binding DeleteInfoTitle}"
+                           Margin="5,10,5,0"
+                           FontSize="14"
+                           TextWrapping="Wrap"
+                           FontWeight="Bold"
+                           Foreground="Tomato"
+                           HorizontalAlignment="Left"/>
+
+                <TextBlock Text="{Binding DisplayEntityName}"
+                           FontSize="16"
+                           Margin="0,0,10,0"
+                           FontWeight="Bold"
+                           FontStyle="Italic"
+                           Foreground="{StaticResource AppThemeBrush}"
+                           HorizontalAlignment="Center"/>
+
+
+                <StackPanel Margin="0,10">
+                    <custom:FormCombobox x:Name="ReplacementComboBox"
+                                         Margin="0,4"
+                                         PlaceholderForeground="{StaticResource AppThemeBrush}"
+                                         ItemsSource="{Binding Items}"
+                                         SelectedItem="{Binding SelectedReplacement, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                         DisplayMemberPath="{Binding DisplayMemberPath}"
+                                         IconSource="{x:Static icon:AppIcons.Delete_16 }"
+                                         Height="35"
+                                         Width="330"/>
+                </StackPanel>
+
+                <StackPanel Margin="0,90,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <Button Content="Delete"
+                                Style="{StaticResource PrimaryButton}"
+                                Grid.Column="0"
+                                Margin="0,0,5,0"
+                                Command="{Binding ConfirmCommand}"
+                                CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"/>
+
+                        <Button Content="Cancel"
+                                Style="{StaticResource DangerButton}"
+                                Grid.Column="1"
+                                Margin="5,0,0,0"
+                                Command="{Binding CancelCommand}"
+                                CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"/>
+                    </Grid>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

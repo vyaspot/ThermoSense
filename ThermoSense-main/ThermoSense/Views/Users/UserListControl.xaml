@@ -1,0 +1,80 @@
+﻿<UserControl x:Class="ThermoSense.Views.Users.UserListControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:ThermoSense.Views.Users"
+             xmlns:custom="clr-namespace:ThermoSense.CustomControls" 
+             xmlns:vm="clr-namespace:ThermoSense.Models" 
+             xmlns:icon="clr-namespace:ThermoSense.Helpers" 
+             xmlns:users="clr-namespace:ThermoSense.ViewModels.Users" 
+             d:DataContext="{d:DesignInstance Type=users:UserListViewModel}"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" 
+             d:DesignWidth="800">
+
+
+    <Border Style="{StaticResource UserControlBoxStyle}" Width="520">
+        <StackPanel Orientation="Vertical" VerticalAlignment="Top">
+
+            <TextBlock Text="User List"
+                           FontSize="18"
+                           FontWeight="SemiBold"
+                           Margin="0,10,0,0"
+                            Foreground="{StaticResource AppThemeBrush}"
+                           HorizontalAlignment="Center" />
+
+            <!-- full‐width underline -->
+            <Separator Height="1"
+                           Background="{StaticResource AppThemeBrush}"
+                           Margin="8"
+                           HorizontalAlignment="Stretch"/>
+
+            <!--Search Textbox  and delete button -->
+            <custom:FormTextbox Placeholder="Search here..."
+                                    Width="250"
+                                    Height="35"
+                                    Margin="0,4"
+                                    IconSource="{x:Static icon:AppIcons.Search_16}"
+                                    IconAlignment="Right"
+                                    Text="{Binding SearchQuery, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                    SearchCommand="{Binding SearchCommand}"
+                                    SearchDelay="300"/>
+
+            <StackPanel Margin="0,8,0,0">
+
+                <!-- User List DataGrid -->
+                <custom:FormDataGrid x:Name="UserListDataGrid"
+                                        ItemsSource="{Binding Items}"
+                                        SelectedItem="{Binding SelectedItem}"
+                                        IsEditing="{Binding IsEditing}"
+                                        DynamicHeight="{Binding Height}"
+                                        EditCommand="{Binding EditCommand}"
+                                        DeleteCommand="{Binding DeleteCommand}"
+                                        HeaderColumns="SN,NAME,EMAIL"
+                                        DynamicWidth="498"/>
+
+                <!-- No Record found -->
+                <TextBlock Text="No records found"
+                               Visibility="{Binding NoRecordsFound, Converter={StaticResource BoolToVisibilityConverter}}"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               FontSize="14"
+                               Foreground="Tomato"
+                               FontWeight="SemiBold"/>
+
+                <!-- Page navigation controls -->
+                <custom:Navigator CurrentPage="{Binding CurrentPage}"
+                                      Margin="0,2"
+                                      TotalPages="{Binding TotalPages}"
+                                      PrevPageCommand="{Binding PrevPageCommand}"
+                                      NextPageCommand="{Binding NextPageCommand}"
+                                      GoToPageCommand="{Binding GoToPageCommand}"
+                                      CanGoPrev="{Binding CanGoPrev}"
+                                      CanGoNext="{Binding CanGoNext}"
+                                      Visibility="{Binding NoRecordsFound, Converter={StaticResource BoolToVisibilityConverter},ConverterParameter=Invert}"/>
+
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</UserControl>

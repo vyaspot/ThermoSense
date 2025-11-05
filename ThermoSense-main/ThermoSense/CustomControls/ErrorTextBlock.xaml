@@ -1,0 +1,12 @@
+﻿<UserControl x:Class="ThermoSense.CustomControls.ErrorTextBlock"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Name="root">
+    <TextBlock
+        Foreground="Tomato"
+        FontSize="12"
+        Text="{Binding ElementName=root, Path=TargetControl.(Validation.Errors),Converter={StaticResource FirstValidationErrorConverter}}"
+        Visibility="{Binding ElementName=root, Path=TargetControl.(Validation.HasError), Converter={StaticResource NullToVisibilityConverter}}"
+        TextWrapping="Wrap"
+        Margin="4,2,4,0" />
+</UserControl>

@@ -1,0 +1,209 @@
+﻿<Window x:Class="ThermoSense.Views.Main.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ribbon="clr-namespace:System.Windows.Controls.Ribbon;assembly=System.Windows.Controls.Ribbon"
+        xmlns:local="clr-namespace:ThermoSense"
+        xmlns:icons="clr-namespace:ThermoSense.Helpers"
+        xmlns:custom="clr-namespace:ThermoSense.CustomControls" 
+        xmlns:main="clr-namespace:ThermoSense.ViewModels.Main" d:DataContext="{d:DesignInstance Type=main:MainViewModel}"
+        Title="THERMO SENSOR TRACKER"
+        mc:Ignorable="d"
+        Icon="/Assets/thermo-sense.ico"
+        MinHeight="500"
+        MinWidth="550"
+        WindowState="Maximized"
+        SizeChanged="Root_SizeChanged">
+
+    <Border Background="{StaticResource ThemeMainBackgroundBrush}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="35"/>
+            </Grid.RowDefinitions>
+
+            <DockPanel x:Name="RibbonHost"
+                       Background="{StaticResource ThemeBackgroundBrush}"
+                       Height="80"
+                       VerticalAlignment="Top"
+                       LastChildFill="True"
+                       Margin="0">
+
+                <!-- Ribbon Menu -->
+                <ribbon:Ribbon Grid.Row="0"
+                               MinHeight="110"
+                               Height="110"
+                               Margin="-2,-24,0,0"
+                               FontSize="12"
+                               FontWeight="SemiBold"
+                               BorderThickness="0"
+                               BorderBrush="Transparent"
+                               Background="Transparent">
+
+                    <!-- Hide Application Menu -->
+                    <ribbon:Ribbon.ApplicationMenu>
+                        <ribbon:RibbonApplicationMenu Visibility="Collapsed"/>
+                    </ribbon:Ribbon.ApplicationMenu>
+
+                    <!-- Home Tab -->
+                    <ribbon:RibbonTab Header="Home"
+                                      KeyTip="H"
+                                      FontSize="11"
+                                      Height="70"
+                                      Margin="0,-20,0,0">
+
+                        <ribbon:RibbonGroup Header="Home" Padding="4,0" Height="80">
+
+                            <custom:RibbonButton KeyTip="H" 
+                                                 Label="Home" 
+                                                 ToolTip="Go To Home" 
+                                                 Command="{Binding HomeCommand}" 
+                                                 LargeImageSource="{x:Static icons:AppIcons.Home}"/>
+                        </ribbon:RibbonGroup>
+                    </ribbon:RibbonTab>
+
+                    <!-- Amin Management Tab -->
+                    <ribbon:RibbonTab 
+                        Header="Admin"
+                        KeyTip="A"
+                        FontSize="11"
+                        Height="70"
+                        Margin="0,-20,0,0"
+                        Visibility="{Binding IsAdminMenuVisible, Converter={StaticResource BoolToVisibilityConverter}}">
+
+                        <ribbon:RibbonGroup Header="Role Management" Padding="4,0" Height="80">
+
+                            <custom:RibbonButton 
+                                KeyTip="R" 
+                                Label="Add&#160;User" 
+                                ToolTip="Create New User" 
+                                Command="{Binding UserCommand}" 
+                                LargeImageSource="{x:Static icons:AppIcons.Plus}"/>
+
+                            <custom:RibbonButton 
+                                KeyTip="RL" 
+                                Label="All&#160;User" 
+                                ToolTip="Show All Users" 
+                                Command="{Binding UserListCommand}" 
+                                LargeImageSource="{x:Static icons:AppIcons.ListBlack}"/>
+
+                            <custom:RibbonButton 
+                                KeyTip="R" 
+                                Label="Add&#160;Role" 
+                                ToolTip="Create New Role" 
+                                Command="{Binding RoleCommand}" 
+                                LargeImageSource="{x:Static icons:AppIcons.Plus}"/>
+
+                            <custom:RibbonButton 
+                                KeyTip="RL" 
+                                Label="All&#160;Roles" 
+                                ToolTip="Show All Roles" 
+                                Command="{Binding RoleListCommand}" 
+                                LargeImageSource="{x:Static icons:AppIcons.ListBlack}"/>
+
+                        </ribbon:RibbonGroup>
+                    </ribbon:RibbonTab>
+
+                    <!-- About Tab -->
+                    <ribbon:RibbonTab Header="Help"
+                                      KeyTip="H"
+                                      FontSize="11"
+                                      Height="70"
+                                      Margin="0,-20,0,0">
+
+                        <ribbon:RibbonGroup Header="Help" Padding="4,0" Height="80">
+
+                        </ribbon:RibbonGroup>
+                    </ribbon:RibbonTab>
+
+                </ribbon:Ribbon>
+            </DockPanel>
+
+
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition x:Name="SideContentGrid"
+                        Width="{Binding SideContentWidth}"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Side ContentArea Splitting -->
+                <Grid Grid.Column="0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <ContentControl 
+                        x:Name="SideContentTopArea"
+                        Grid.Row="0"
+                        Content="{Binding SideContentTop}"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Top"
+                        Width="{Binding SideContentTopWidth}"/>
+
+                    <ScrollViewer HorizontalScrollBarVisibility="Disabled"
+                                  VerticalScrollBarVisibility="Auto"
+                                  Padding="0"
+                                  Grid.Row="1">
+
+                        <!-- Left Side Content -->
+                        <ContentControl x:Name="SideContentArea"
+                                Content="{Binding SideContent}"
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Stretch"/>
+
+                    </ScrollViewer>
+                </Grid>
+
+                <!-- Main Content Area -->
+                <ContentControl x:Name="MainContentArea"
+                                Grid.Column="1"
+                                Content="{Binding MainContent}"
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Stretch"/>
+            </Grid>
+
+            <!-- Status Bar -->
+            <StatusBar x:Name="StatusBarHost"
+                       Grid.Row="2"
+                       Background="{StaticResource ThemeBorderBrush}"
+                       Padding="5">
+
+                <!-- Current Page Title -->
+                <StatusBarItem>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="Page: " FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding ViewTitle}" />
+                    </StackPanel>
+                </StatusBarItem>
+
+                <!-- Records Info -->
+                <Separator />
+                <StatusBarItem>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="Total: " FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding TotalRow}" />
+                    </StackPanel>
+                </StatusBarItem>
+
+                <!-- Status Message -->
+                <Separator/>
+                <StatusBarItem HorizontalAlignment="Stretch">
+                    <StackPanel Orientation="Horizontal"
+                        VerticalAlignment="Center">
+                        <TextBlock Text="Status: "
+                            FontWeight="SemiBold"
+                            Margin="0,0,4,0"/>
+                        <TextBlock Text="{Binding StatusMessage}"
+                            TextTrimming="CharacterEllipsis"/>
+                    </StackPanel>
+                </StatusBarItem>
+            </StatusBar>
+
+        </Grid>
+    </Border>
+</Window>
+

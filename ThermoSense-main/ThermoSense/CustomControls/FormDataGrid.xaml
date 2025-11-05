@@ -1,0 +1,109 @@
+﻿<UserControl x:Class="ThermoSense.CustomControls.FormDataGrid"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:ThermoSense.CustomControls"
+             xmlns:icon="clr-namespace:ThermoSense.Helpers"
+             x:Name="Root"
+             mc:Ignorable="d" 
+             d:DesignHeight="100" 
+             d:DesignWidth="400">
+
+    <UserControl.Resources>
+        <DataTemplate x:Key="ActionTemplate">
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Margin="0">
+
+                <!-- Edit Button -->
+                <Button Style="{StaticResource HoverableIconButtonStyle}"
+                        Command="{Binding DataContext.EditCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                        CommandParameter="{Binding Item}"
+                        ToolTip="Edit"
+                        Width="24"
+                        Height="24"
+                        Margin="2,0">
+
+                    <Image Source="{x:Static icon:AppIcons.Pencil_16}" Width="16" Height="15" />
+                </Button>
+
+                <!-- Delete Button -->
+                <Button Style="{StaticResource HoverableIconButtonStyle}"
+                        Command="{Binding DataContext.DeleteCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                        CommandParameter="{Binding Item}"
+                        ToolTip="Delete"
+                        Width="24"
+                        Height="24"
+                        Margin="2,0">
+
+                    <Button.IsEnabled>
+                        <MultiBinding Converter="{StaticResource IsNotSelectedItemConverter}">
+                            <Binding Path="Item"/>
+                            <Binding Path="SelectedItem" ElementName="Root" />
+                            <Binding Path="IsEditing" ElementName="Root" />
+                        </MultiBinding>
+                    </Button.IsEnabled>
+
+
+                    <Image Source="{x:Static icon:AppIcons.Delete_16}" Width="16" Height="15" />
+                </Button>
+
+            </StackPanel>
+        </DataTemplate>
+
+        <DataTemplate x:Key="AppointmentTemplate">
+            <StackPanel Orientation="Horizontal"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Margin="0">
+
+                <!-- Appointment Button -->
+                <Button Style="{StaticResource HoverableIconButtonStyle}"
+                        Command="{Binding DataContext.AppointmentCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                        CommandParameter="{Binding Item}"
+                        ToolTip="Edit"
+                        Width="24"
+                        Height="24"
+                        Margin="2,0">
+
+                    <Image Source="{x:Static icon:AppIcons.Pencil_16}" Width="16" Height="15" />
+                </Button>
+            </StackPanel>
+        </DataTemplate>
+
+    </UserControl.Resources>
+
+    <Grid>
+        <DataGrid x:Name="DynamicGrid"
+                  ItemsSource="{Binding ItemsSource, ElementName=Root}"
+                  SelectedItem="{Binding SelectedItem, ElementName=Root}"
+                  HeadersVisibility="Column"
+                  AutoGenerateColumns="False"
+                  CanUserAddRows="False"
+                  CanUserDeleteRows="False"
+                  IsReadOnly="True"
+                  ColumnHeaderStyle="{StaticResource DataGridHeaderStyle}"
+                  RowStyle="{StaticResource DataGridRowStyle}"
+                  CellStyle="{StaticResource DataGridCellStyle}"
+                  Height="{Binding Path=DataContext.Height, RelativeSource={RelativeSource AncestorType=UserControl}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                  Width="{Binding DynamicWidth, ElementName=Root,Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                  ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                  ScrollViewer.VerticalScrollBarVisibility="Auto"
+                  BorderThickness="0"
+                  GridLinesVisibility="Vertical"
+                  HorizontalGridLinesBrush="LightGray"
+                  VerticalGridLinesBrush="LightGray"
+                  HorizontalAlignment="Stretch"
+                  HorizontalContentAlignment="Stretch">
+
+            <DataGrid.Resources>
+                <!-- dotted focus removed -->
+                <Style TargetType="{x:Type DataGridRow}">
+                    <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                </Style>
+            </DataGrid.Resources>
+        </DataGrid>
+    </Grid>
+</UserControl>

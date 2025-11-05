@@ -1,0 +1,308 @@
+﻿<Application x:Class="ThermoSense.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:ThermoSense"
+             xmlns:converters="clr-namespace:ThermoSense.Converters">
+
+    <Application.Resources>
+        
+        <!-- ============= COLOR RESOURCES =========== -->
+        <Color x:Key="PrimaryColor">#1F618D</Color>
+        <Color x:Key="PrimaryHoverColor">#2980B9</Color>
+        <Color x:Key="DangerColor">#E74C3C</Color>
+        <Color x:Key="DangerHoverColor">#C0392B</Color>
+        <Color x:Key="AppThemeColor">#A54B7E</Color>
+        <Color x:Key="GridForegroundColor">#F97A00</Color>
+        <Color x:Key="ThemeBackgroundBorderColor">#B4DEBD</Color>
+        <Color x:Key="NeutralGray">#888</Color>
+
+        <!-- ============= BRUSH RESOURCES =========== -->
+        <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource PrimaryColor}" />
+        <SolidColorBrush x:Key="PrimaryHoverBrush" Color="{StaticResource PrimaryHoverColor}" />
+        <SolidColorBrush x:Key="DangerBrush" Color="{StaticResource DangerColor}" />
+        <SolidColorBrush x:Key="DangerHoverBrush" Color="{StaticResource DangerHoverColor}" />
+        <SolidColorBrush x:Key="ThemeBorderBrush" Color="{StaticResource ThemeBackgroundBorderColor}" />
+        <SolidColorBrush x:Key="NeutralBrush" Color="{StaticResource NeutralGray}" />
+        <SolidColorBrush x:Key="AppThemeBrush" Color="{StaticResource AppThemeColor}" />
+        <SolidColorBrush x:Key="GridForegroundBrush" Color="{StaticResource GridForegroundColor}" />
+
+        <!-- Gradients -->
+        <LinearGradientBrush x:Key="ThemeMainBackgroundBrush" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#E5E0D8" Offset="0" />
+            <GradientStop Color="#ECEEDF" Offset="0.7" />
+            <GradientStop Color="#E5E0D8" Offset="1" />
+        </LinearGradientBrush>
+        
+        <LinearGradientBrush x:Key="ThemeBackgroundBrush" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#B4DEBD" Offset="0" />
+            <GradientStop Color="#ECEEDF" Offset="0.7" />
+            <GradientStop Color="#E5E0D8" Offset="1" />
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="ThemeBackgroundBrushReverse" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#E5E0D8" Offset="0" />
+            <GradientStop Color="#ECEEDF" Offset="0.7" />
+            <GradientStop Color="#B4DEBD" Offset="1" />
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="BoxBackgroundBrush" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#B4DEBD" Offset="0" />
+            <GradientStop Color="#ECEEDF" Offset="0.1" />
+            <GradientStop Color="#ECEEDF" Offset="0.9" />
+            <GradientStop Color="#B4DEBD" Offset="1" />
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="BoxBorderBrush" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#B4DEBD" Offset="0" />
+            <GradientStop Color="#ECEEDF" Offset="0.5" />
+        </LinearGradientBrush>
+
+        <Style TargetType="Border" x:Key="ContentBoxStyle">
+            <Setter Property="Background" Value="{StaticResource BoxBackgroundBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource BoxBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1.5" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Margin" Value="5" />
+        </Style>
+        
+        
+
+        <!-- ============= BASE BUTTON STYLE ========= -->
+        <Style x:Key="AppButtonBase" TargetType="Button">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="10,4"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Background" Value="{StaticResource PrimaryBrush}"/>
+            <Setter Property="SnapsToDevicePixels" Value="True"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border CornerRadius="6"
+                                Background="{TemplateBinding Background}">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+
+            <!-- Hover and Press animations -->
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{StaticResource PrimaryHoverBrush}" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="RenderTransform">
+                        <Setter.Value>
+                            <ScaleTransform ScaleX="0.97" ScaleY="0.97"/>
+                        </Setter.Value>
+                    </Setter>
+                    <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Opacity" Value="0.6"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Rounded Button Variants -->
+        <Style x:Key="RoundedButton" TargetType="Button" BasedOn="{StaticResource AppButtonBase}">
+            <Setter Property="Width" Value="100"/>
+            <Setter Property="Height" Value="32"/>
+        </Style>
+
+        <!-- Primary Button -->
+        <Style x:Key="PrimaryButton" TargetType="Button" BasedOn="{StaticResource RoundedButton}">
+            <Setter Property="Background" Value="{StaticResource PrimaryBrush}"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{StaticResource PrimaryHoverBrush}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Danger Button -->
+        <Style x:Key="DangerButton" TargetType="Button" BasedOn="{StaticResource RoundedButton}">
+            <Setter Property="Background" Value="{StaticResource DangerBrush}"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{StaticResource DangerHoverBrush}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Login Window Button -->
+        <Style x:Key="LoginWinButton" TargetType="Button" BasedOn="{StaticResource AppButtonBase}">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Width" Value="30"/>
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="Transparent" />
+                    <Setter Property="Foreground" Value="{StaticResource AppThemeBrush}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- ============= BORDER STYLES ============= -->
+        <Style x:Key="UserControlBoxStyle" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource ThemeBackgroundBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource ThemeBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1.5" />
+            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="Margin" Value="6" />
+            <Setter Property="Padding" Value="8" />
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect BlurRadius="6" ShadowDepth="2" Opacity="0.15"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Input Focus Border -->
+        <Style x:Key="Input_FocusBorderStyle" TargetType="Border">
+            <Setter Property="BorderBrush" Value="{StaticResource NeutralBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="4"/>
+            <Setter Property="MinHeight" Value="30"/>
+
+            <Style.Triggers>
+                <!-- Focus -->
+                <DataTrigger Binding="{Binding IsKeyboardFocusWithin, ElementName=root}" Value="True">
+                    <Setter Property="BorderBrush" Value="{StaticResource AppThemeBrush}"/>
+                    <Setter Property="BorderThickness" Value="2"/>
+                </DataTrigger>
+
+                <!-- Validation Error -->
+                <DataTrigger Binding="{Binding ElementName=root, Path=(Validation.HasError)}" Value="True">
+                    <Setter Property="BorderBrush" Value="{StaticResource DangerBrush}"/>
+                    <Setter Property="BorderThickness" Value="2"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+
+        <!-- DataGrid Column Header Style -->
+        <Style x:Key="DataGridHeaderStyle" TargetType="DataGridColumnHeader">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Background" Value="{StaticResource AppThemeBrush}" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Padding" Value="6,4" />
+            <Setter Property="Height" Value="30" />
+            <Setter Property="BorderThickness" Value="0,0,1,0" />
+            <Setter Property="BorderBrush" Value="LightGray" />
+        </Style>
+
+        <!-- DataGrid Row Style -->
+        <Style x:Key="DataGridRowStyle" TargetType="DataGridRow">
+            <Setter Property="Padding" Value="6,4" />
+            <Setter Property="Height" Value="30" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="BorderThickness" Value="0,0,0,1" />
+            <Setter Property="BorderBrush" Value="LightGray" />
+            <Setter Property="Background" Value="White" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="Normal" />
+            <Setter Property="FontStyle" Value="Normal" />
+
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="FontSize" Value="12" />
+                    <Setter Property="FontWeight" Value="SemiBold" />
+                    <Setter Property="Foreground" Value="{StaticResource GridForegroundBrush}" />
+                </Trigger>
+
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="FontSize" Value="12" />
+                    <Setter Property="FontWeight" Value="SemiBold" />
+                    <Setter Property="Foreground" Value="{StaticResource GridForegroundBrush}" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- DataGrid Cell Style -->
+        <Style x:Key="DataGridCellStyle" TargetType="DataGridCell">
+            <Setter Property="FontSize" Value="{Binding FontSize, RelativeSource={RelativeSource AncestorType=DataGridRow}}" />
+            <Setter Property="FontWeight" Value="{Binding FontWeight, RelativeSource={RelativeSource AncestorType=DataGridRow}}" />
+            <Setter Property="FontStyle" Value="{Binding FontStyle, RelativeSource={RelativeSource AncestorType=DataGridRow}}" />
+            <Setter Property="Foreground" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType=DataGridRow}}" />
+
+            <!-- These are key for vertical alignment -->
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+
+            <!--<Setter Property="Padding" Value="6,4" />-->
+            <Setter Property="BorderThickness" Value="0,0,0.25,0" />
+            <Setter Property="BorderBrush" Value="LightGray" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        </Style>
+
+
+        <!-- Action buttons style  new style added-->
+        <Style x:Key="HoverableIconButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Black" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="4,2" />
+            <Setter Property="Margin" Value="4,0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Width" Value="30" />
+            <Setter Property="OverridesDefaultStyle" Value="True" />
+
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                Width="{TemplateBinding Width}"
+                                Padding="{TemplateBinding Padding}"
+                                CornerRadius="3"
+                                SnapsToDevicePixels="True">
+
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"
+                                              UseLayoutRounding="True"
+                                              RecognizesAccessKey="True"/>
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#DFDFDFDF" />
+                                <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource GridForegroundBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#FFBFBFBF" />
+                                <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource GridForegroundBrush}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+
+
+        <converters:NullToVisibilityConverter x:Key="NullToVisibilityConverter" />
+        <converters:PlaceholderForegroundConverter x:Key="PlaceholderForegroundConverter" />
+        <converters:FirstValidationErrorConverter x:Key="FirstValidationErrorConverter" />
+        <converters:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+        <converters:ComboForegroundConverter x:Key="ComboForegroundConverter" />
+        <converters:IsNotSelectedItemConverter x:Key="IsNotSelectedItemConverter" />
+        <converters:NegativeDoubleConverter x:Key="NegativeDoubleConverter" />
+
+    </Application.Resources>
+</Application>

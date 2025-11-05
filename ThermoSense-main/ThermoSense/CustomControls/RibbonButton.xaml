@@ -1,0 +1,19 @@
+﻿<UserControl x:Class="ThermoSense.CustomControls.RibbonButton"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:ribbon="clr-namespace:System.Windows.Controls.Ribbon;assembly=System.Windows.Controls.Ribbon"
+             mc:Ignorable="d"
+             x:Name="root">
+
+    <ribbon:RibbonButton KeyTip="{Binding KeyTip, ElementName=root}"
+                         Label="{Binding Label, ElementName=root}"
+                         ToolTip="{Binding ToolTip, ElementName=root}"
+                         Width="{Binding ButtonWidth, ElementName=root}"
+                         Height="{Binding ButtonHeight, ElementName=root}"
+                         Margin="{Binding ButtonMargin, ElementName=root}"
+                         Command="{Binding Command, ElementName=root}"
+                         SmallImageSource="{Binding SmallImageSource, ElementName=root}"
+                         LargeImageSource="{Binding LargeImageSource, ElementName=root}" />
+</UserControl>

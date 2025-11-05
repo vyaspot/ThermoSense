@@ -1,0 +1,154 @@
+﻿<UserControl x:Class="ThermoSense.CustomControls.Navigator"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:viewmodels="clr-namespace:ThermoSense.Models"
+             mc:Ignorable="d" 
+             d:DesignHeight="40" d:DesignWidth="300">
+
+    <UserControl.Resources>
+
+        <!-- Base style for all pagination buttons -->
+        <Style x:Key="BaseCleanButtonStyle" TargetType="Button">
+            <Setter Property="Foreground" Value="Black" />
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="Padding" Value="6,0"/>
+            <Setter Property="Margin" Value="6,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <TextBlock x:Name="textBlock"
+                               Text="{TemplateBinding Content}"
+                               Foreground="{TemplateBinding Foreground}"
+                               FontSize="{TemplateBinding FontSize}"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center" />
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="textBlock" Property="Foreground" Value="{StaticResource AppThemeBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="textBlock" Property="Foreground" Value="Gray" />
+                                <Setter Property="Cursor" Value="Arrow"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Page Number Button Style: adds underline only on hover -->
+        <Style x:Key="PageNumberButtonStyle" TargetType="Button" BasedOn="{StaticResource BaseCleanButtonStyle}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid>
+                            <TextBlock x:Name="textBlock"
+                               Text="{TemplateBinding Content}"
+                               Foreground="{TemplateBinding Foreground}"
+                               FontSize="{TemplateBinding FontSize}"
+                               FontWeight="{TemplateBinding FontWeight}"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               TextDecorations="{x:Null}">
+                                <TextBlock.RenderTransform>
+                                    <ScaleTransform x:Name="scaleTransform" ScaleX="1" ScaleY="1" />
+                                </TextBlock.RenderTransform>
+                                <TextBlock.RenderTransformOrigin>0.5,0.5</TextBlock.RenderTransformOrigin>
+                            </TextBlock>
+                        </Grid>
+
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="textBlock" Property="TextDecorations" Value="Underline" />
+                                <Setter TargetName="textBlock" Property="Foreground" Value="{StaticResource AppThemeBrush}" />
+                            </Trigger>
+
+                            <EventTrigger RoutedEvent="Button.MouseEnter">
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="scaleTransform"
+                                                 Storyboard.TargetProperty="ScaleX"
+                                                 To="1.15" Duration="0:0:0.2" />
+                                        <DoubleAnimation Storyboard.TargetName="scaleTransform"
+                                                 Storyboard.TargetProperty="ScaleY"
+                                                 To="1.15" Duration="0:0:0.2" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </EventTrigger>
+
+                            <EventTrigger RoutedEvent="Button.MouseLeave">
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="scaleTransform"
+                                                 Storyboard.TargetProperty="ScaleX"
+                                                 To="1" Duration="0:0:0.2" />
+                                        <DoubleAnimation Storyboard.TargetName="scaleTransform"
+                                                 Storyboard.TargetProperty="ScaleY"
+                                                 To="1" Duration="0:0:0.2" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </EventTrigger>
+
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="textBlock" Property="Foreground" Value="Gray" />
+                                <Setter Property="Cursor" Value="Arrow"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+
+        <!-- Arrow Button Style: inherits base style, increases font size -->
+        <Style x:Key="ArrowButtonStyle" TargetType="Button" BasedOn="{StaticResource BaseCleanButtonStyle}">
+            <Setter Property="FontSize" Value="16"/>
+        </Style>
+
+    </UserControl.Resources>
+
+
+
+    <Border Background="Transparent" Padding="5">
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">
+
+            <!-- Prev -->
+            <Button Content="⏮"
+                    Style="{StaticResource ArrowButtonStyle}"
+                    Command="{Binding PrevPageCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                    IsEnabled="{Binding CanGoPrev, RelativeSource={RelativeSource AncestorType=UserControl}}" />
+
+            <!-- Page Numbers -->
+            <ItemsControl ItemsSource="{Binding PageNumbersToDisplay, RelativeSource={RelativeSource AncestorType=UserControl}}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <!-- Page Numbers -->
+                        <Button Content="{Binding Display}"
+                                Style="{StaticResource PageNumberButtonStyle}"
+                                Command="{Binding DataContext.GoToPageCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                CommandParameter="{Binding Page}"
+                                IsEnabled="{Binding IsClickable}" />
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <!-- Next Button -->
+            <Button Content="⏭"
+                    Style="{StaticResource ArrowButtonStyle}"
+                    Command="{Binding NextPageCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                    IsEnabled="{Binding CanGoNext, RelativeSource={RelativeSource AncestorType=UserControl}}" />
+        </StackPanel>
+    </Border>
+</UserControl>
